@@ -1,7 +1,4 @@
-import CardTarefa from "./CardTarefa";
-
-// Mapeamento de ID do banco -> classe de CSS
-const CLASSE_PRIORIDADE = { 3: "baixa", 5: "media", 6: "alta" };
+import TarefaItem from "./TarefaItem";
 
 function ColunaKanban({
   titulo,
@@ -17,9 +14,7 @@ function ColunaKanban({
   filtroPrioridade,
 }) {
   const tarefasDaColuna = tarefas.filter((t) => {
-    const pertenceAColuna = t.coluna === chaveColuna;
-    if (!pertenceAColuna) return false;
-
+    if (t.coluna !== chaveColuna) return false;
     if (filtroPrioridade === "todas") return true;
 
     const idPrio = t.idprioridade || t.id_prioridade;
@@ -63,34 +58,18 @@ function ColunaKanban({
       </div>
 
       <div className="cards-list">
-        {tarefasDaColuna.map((tarefa) => {
-          const idPrio = tarefa.idprioridade || tarefa.id_prioridade;
-          const prioridadeObj = prioridades.find(
-            (p) => Number(p.id) === Number(idPrio)
-          );
-
-          // Procura o nome do responsável
-          const idUser = tarefa.usuario_id || tarefa.usuarioId;
-          const usuarioObj = usuarios.find((u) => Number(u.id) === Number(idUser));
-
-          // Procura o nome do projeto
-          const idProj = tarefa.projeto_id || tarefa.projetoId;
-          const projetoObj = projetos.find((p) => Number(p.id) === Number(idProj));
-
-          return (
-            <CardTarefa
-              key={tarefa.id}
-              tarefa={tarefa}
-              prioridade={CLASSE_PRIORIDADE[idPrio] || "media"}
-              rotuloPrioridade={prioridadeObj?.descricao || "Média"}
-              responsavel={usuarioObj?.nome || "Sem responsável"}
-              projeto={projetoObj?.nome || "Sem projeto"}
-              onMover={onMover}
-              onRemover={onRemover}
-              onEditar={onEditar}
-            />
-          );
-        })}
+        {tarefasDaColuna.map((tarefa) => (
+          <TarefaItem
+            key={tarefa.id}
+            tarefa={tarefa}
+            prioridades={prioridades}
+            usuarios={usuarios}
+            projetos={projetos}
+            onMover={onMover}
+            onRemover={onRemover}
+            onEditar={onEditar}
+          />
+        ))}
       </div>
     </div>
   );
