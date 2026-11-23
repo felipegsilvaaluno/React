@@ -5,6 +5,7 @@ const CLASSE_PRIORIDADE = { 3: "baixa", 5: "media", 6: "alta" };
 function TarefaItem({
     tarefa = {},
     texto,
+    coluna,
     rotuloPrioridade,
     prioridades = [],
     usuarios = [],
@@ -27,16 +28,26 @@ function TarefaItem({
     const tarefaFinal = {
         ...tarefa,
         texto: texto || tarefa?.texto || "",
+        coluna: coluna || tarefa?.coluna,
     };
+    function handleMover(id, novaColuna) {
+        if (!onMover) return;
+
+        if (id !== undefined) {
+            onMover(id, novaColuna);
+        } else {
+            onMover(novaColuna);
+        }
+    }
 
     return (
         <CardTarefa
             tarefa={tarefaFinal}
             prioridade={CLASSE_PRIORIDADE[idPrio] || "media"}
             rotuloPrioridade={rotuloPrioridade || prioridadeObj?.descricao || "Média"}
-            responsavel={usuarioObj?.nome || "Sem responsável"}
+            responsavel={tarefa?.usuario || usuarioObj?.nome || "Sem responsável"}
             projeto={projetoObj?.nome || "Sem projeto"}
-            onMover={onMover}
+            onMover={handleMover}
             onRemover={onRemover}
             onEditar={onEditar}
         />

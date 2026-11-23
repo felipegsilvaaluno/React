@@ -23,7 +23,7 @@ function CardTarefa({
 
         {/* Informações do Responsável e Projeto */}
         <div style={{ fontSize: "12px", color: "#64748B", marginTop: "8px" }}>
-          <p style={{ margin: "2px 0" }}>👤 {responsavel}</p>
+          <p style={{ margin: "2px 0" }}><span>👤</span> {responsavel}</p>
           <p style={{ margin: "2px 0" }}>📁 {projeto}</p>
         </div>
       </div>

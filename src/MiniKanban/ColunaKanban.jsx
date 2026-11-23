@@ -1,9 +1,9 @@
-import TarefaItem from "./TarefaItem";
+import ListaTarefa from "./ListaTarefa";
 
 function ColunaKanban({
   titulo,
   chaveColuna,
-  tarefas,
+  tarefas = [],
   prioridades = [],
   usuarios = [],
   projetos = [],
@@ -11,7 +11,7 @@ function ColunaKanban({
   onRemover,
   onEditar,
   onAbrirCriar,
-  filtroPrioridade,
+  filtroPrioridade = "todas",
 }) {
   const tarefasDaColuna = tarefas.filter((t) => {
     if (t.coluna !== chaveColuna) return false;
@@ -57,20 +57,15 @@ function ColunaKanban({
         </button>
       </div>
 
-      <div className="cards-list">
-        {tarefasDaColuna.map((tarefa) => (
-          <TarefaItem
-            key={tarefa.id}
-            tarefa={tarefa}
-            prioridades={prioridades}
-            usuarios={usuarios}
-            projetos={projetos}
-            onMover={onMover}
-            onRemover={onRemover}
-            onEditar={onEditar}
-          />
-        ))}
-      </div>
+      <ListaTarefa
+        tarefas={tarefasDaColuna}
+        prioridades={prioridades}
+        usuarios={usuarios}
+        projetos={projetos}
+        onMover={onMover}
+        onRemover={onRemover}
+        onEditar={onEditar}
+      />
     </div>
   );
 }
