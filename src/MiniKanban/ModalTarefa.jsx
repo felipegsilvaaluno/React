@@ -51,18 +51,39 @@ function ModalTarefa({
     }
   }, [tarefa, aberto, usuario, usuarios, projetos]);
 
+  // async function handleSalvar(e) {
+  //   if (e) e.preventDefault();
+  //   setErros([]);
+  //   setSalvando(true);
+  //   try {
+  //     await onSalvar({
+  //       ...tarefa,
+  //       id: tarefa?.id,
+  //       texto,
+  //       coluna: tarefa?.coluna || coluna,
+  //       id_prioridade: paraNumero(idPrioridade),
+  //       idprioridade: paraNumero(idPrioridade),
+  //       usuario_id: paraNumero(idUsuario),
+  //       projeto_id: paraNumero(idProjeto),
+  //     });
+  //     onFechar();
+  //   } catch (e) {
+  //     setErros(mensagensDeErro ? mensagensDeErro(e) : []);
+  //   } finally {
+  //     setSalvando(false);
+  //   }
+  // }
+
   async function handleSalvar(e) {
     if (e) e.preventDefault();
     setErros([]);
     setSalvando(true);
     try {
       await onSalvar({
-        ...tarefa,
-        id: tarefa?.id,
+        ...(tarefa ? { id: tarefa.id } : {}),
         texto,
         coluna: tarefa?.coluna || coluna,
         id_prioridade: paraNumero(idPrioridade),
-        idprioridade: paraNumero(idPrioridade),
         usuario_id: paraNumero(idUsuario),
         projeto_id: paraNumero(idProjeto),
       });
@@ -72,7 +93,7 @@ function ModalTarefa({
     } finally {
       setSalvando(false);
     }
-  }
+  } 
 
   if (!aberto) return null;
 
