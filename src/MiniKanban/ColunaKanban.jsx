@@ -50,6 +50,7 @@ function ColunaKanban({
           {titulo} <span className="contador">({tarefasDaColuna.length})</span>
         </h2>
         <button
+          title={`Nova tarefa em ${titulo}`}
           onClick={() => onAbrirCriar(chaveColuna)}
           style={{ cursor: "pointer", padding: "4px 8px", borderRadius: "4px" }}
         >

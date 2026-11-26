@@ -141,4 +141,59 @@ describe('ModalTarefa', () => {
         expect(onFechar).not.toHaveBeenCalled();
 
     });
+
+    test('com um onSalvar que nunca responde, o botão vira "Salvando..." e fica desabilitado', async () => {
+        const user = userEvent.setup();
+        const salvarPendente = vi.fn(() => new Promise(() => { }));
+
+        abrirModal({ onSalvar: salvarPendente });
+
+        await user.type(screen.getByLabelText('Tarefa'), 'Estudar mocks');
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+
+        const botaoSalvando = screen.getByRole('button', { name: 'Salvando...' });
+        expect(botaoSalvando).toBeInTheDocument();
+        expect(botaoSalvando).toBeDisabled();
+    });
+
+    test('ao editar, o onSalvar recebe o id e a coluna da tarefa', async () => {
+        const user = userEvent.setup();
+        const onSalvar = vi.fn().mockResolvedValue();
+        const tarefa = {
+            id: 7,
+            texto: 'Revisar a API',
+            coluna: 'andamento',
+            id_prioridade: 1,
+            usuario_id: 2,
+            projeto_id: 20,
+        };
+
+        abrirModal({ onSalvar, tarefa });
+
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+
+        expect(onSalvar).toHaveBeenCalledWith(
+            expect.objectContaining({
+                id: 7,
+                coluna: 'andamento',
+            })
+        );
+    });
+
+    test('escolher Bruno Melo como responsável envia usuario_id 2', async () => {
+        const user = userEvent.setup();
+        const onSalvar = vi.fn().mockResolvedValue();
+
+        abrirModal({ onSalvar });
+
+        await user.type(screen.getByLabelText('Tarefa'), 'Estudar mocks');
+        await user.selectOptions(screen.getByLabelText('Responsável'), 'Bruno Melo');
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+
+        expect(onSalvar).toHaveBeenCalledWith(
+            expect.objectContaining({
+                usuario_id: 2,
+            })
+        );
+    });
 });
